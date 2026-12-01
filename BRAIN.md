@@ -20,7 +20,7 @@ Operator → SecureWorx (hub)
 ## Comments
 
 - **Strength:** One download path. Companions auto-fetch from Ar4bnet-MK GitHub Releases when only SecureWorx is installed.
-- **Risk:** Companion version pins must match published tags (`v0.5.2` / `v0.4.2`).
+- **Risk:** Companion version pins must match published tags (`v0.5.3` / `v0.4.3`).
 - **Do not:** Merge outside PRs or publish releases with `Co-authored-by` trailers (creates @cursoragent on Contributors).
 
 ## Related

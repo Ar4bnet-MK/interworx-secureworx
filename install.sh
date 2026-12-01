@@ -32,6 +32,9 @@ chown root:root "$PLUGIN_DST/bin/swx-priv"
 chmod 755 "$PLUGIN_DST/bin/swx-priv" "$PLUGIN_DST/bin/swx-ctl"
 "$PLUGIN_DST/bin/swx-priv" apply-setup || true
 
+echo "==> Installing MK branded security blocked page (403/406/429/503)"
+bash "$ROOT_DIR/share/install-blocked-page.sh" "$ROOT_DIR/share/blocked.html"
+
 if [[ -x /home/interworx/bin/nodeworx.pex ]]; then
   /home/interworx/bin/nodeworx.pex -u -n -c Plugins -a edit --plugin_name secureworx --status 1 || true
 fi

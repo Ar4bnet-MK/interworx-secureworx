@@ -1,7 +1,7 @@
 # SecureWorx by MK (InterWorx)
 
 **Author / Owner:** [Ar4bnet-MK](https://github.com/Ar4bnet-MK) (MK)  
-**Version:** 0.1.0  
+**Version:** 0.1.2  
 **Platform:** InterWorx 8 (NodeWorx)
 
 Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban**, and see security features **On / Off** (WAF, bans, firewall, bridge, SSH jail, and more).
@@ -32,9 +32,9 @@ cd interworx-secureworx
 Or from the release tarball:
 
 ```bash
-curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.0.tar.gz
-tar -xzf interworx-secureworx-0.1.0.tar.gz
-cd interworx-secureworx-0.1.0
+curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.2.tar.gz
+tar -xzf interworx-secureworx-0.1.2.tar.gz
+cd interworx-secureworx-0.1.2
 ./install.sh stack
 ```
 
@@ -52,9 +52,9 @@ cd interworx-secureworx-0.1.0
 
 ```bash
 curl -L -o interworx-secureworx.tar.gz \
-  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.0.tar.gz
+  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.2.tar.gz
 tar -xzf interworx-secureworx.tar.gz
-cd interworx-secureworx-0.1.0
+cd interworx-secureworx-0.1.2
 ./install.sh stack
 ```
 
@@ -90,3 +90,9 @@ Full steps: see [INSTALL.md](INSTALL.md).
 
 Copyright © 2026 **Ar4bnet-MK (MK)**. All rights reserved.  
 See [LICENSE](LICENSE). Outside contributions are not accepted.
+
+---
+
+## Branded blocked page
+
+Installers deploy an MK security page at `/usr/share/iworx-mk-security/blocked.html` and configure Apache `ErrorDocument` for **403 / 406 / 429 / 503** (replacing the AlmaLinux default test page). Links: [InterWorx stack](https://addons.ar4bnet.com/platform/interworx) · [GitHub](https://github.com/Ar4bnet-MK).

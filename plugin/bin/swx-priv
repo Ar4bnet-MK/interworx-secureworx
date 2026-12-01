@@ -55,8 +55,8 @@ EOF
     # Download ModSecurity + Fail2Ban release tarballs from Ar4bnet-MK GitHub (SecureWorx-only install).
     CACHE="$STATE/cache"
     mkdir -p "$CACHE"
-    MOD_VER="${MODSEC_RELEASE:-0.5.2}"
-    F2B_VER="${F2B_RELEASE:-0.4.2}"
+    MOD_VER="${MODSEC_RELEASE:-0.5.3}"
+    F2B_VER="${F2B_RELEASE:-0.4.3}"
     if [ -f "$STAGING/companion-versions.txt" ]; then
       # shellcheck disable=SC1090
       . "$STAGING/companion-versions.txt" || true
