@@ -102,7 +102,7 @@ class Plugin_Secureworx_Stack
             Plugin_Secureworx_Paths::CACHE_DIR . '/interworx-fail2ban-' . $ver,
             '/root/interworx-fail2ban',
             '/root/iworx-fail2ban-release/interworx-fail2ban-' . $ver,
-            '/root/iworx-fail2ban-release/interworx-fail2ban-0.4.4',
+            '/root/iworx-fail2ban-release/interworx-fail2ban-0.4.5',
         ), '/root/iworx-fail2ban-release/interworx-fail2ban-*');
     }
 

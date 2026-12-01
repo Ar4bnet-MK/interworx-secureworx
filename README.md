@@ -1,7 +1,7 @@
 # SecureWorx by MK (InterWorx)
 
 **Author / Owner:** [Ar4bnet-MK](https://github.com/Ar4bnet-MK) (MK)  
-**Version:** 0.1.3  
+**Version:** 0.1.4  
 **Platform:** InterWorx 8 (NodeWorx)
 
 Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban**, and see security features **On / Off** (WAF, bans, firewall, bridge, SSH jail, and more).
@@ -32,9 +32,9 @@ cd interworx-secureworx
 Or from the release tarball:
 
 ```bash
-curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.3.tar.gz
-tar -xzf interworx-secureworx-0.1.3.tar.gz
-cd interworx-secureworx-0.1.3
+curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.4.tar.gz
+tar -xzf interworx-secureworx-0.1.4.tar.gz
+cd interworx-secureworx-0.1.4
 ./install.sh stack
 ```
 
@@ -52,9 +52,9 @@ cd interworx-secureworx-0.1.3
 
 ```bash
 curl -L -o interworx-secureworx.tar.gz \
-  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.3.tar.gz
+  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.4.tar.gz
 tar -xzf interworx-secureworx.tar.gz
-cd interworx-secureworx-0.1.3
+cd interworx-secureworx-0.1.4
 ./install.sh stack
 ```
 

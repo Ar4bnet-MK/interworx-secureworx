@@ -122,7 +122,7 @@ class Plugin_Secureworx_Status
                 'fail2ban_setup' => $f2bPresent ? '/nodeworx/fail2ban/setup' : null,
             ),
             'state' => Plugin_Secureworx_State::load(),
-            'plugin_version' => '0.1.3',
+            'plugin_version' => '0.1.4',
         );
     }
 

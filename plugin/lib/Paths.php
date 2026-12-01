@@ -16,5 +16,5 @@ class Plugin_Secureworx_Paths
 
     /** Bundled/fetched companion package versions (GitHub Releases by Ar4bnet-MK). */
     const MODSEC_RELEASE = '0.5.4';
-    const F2B_RELEASE = '0.4.4';
+    const F2B_RELEASE = '0.4.5';
 }

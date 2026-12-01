@@ -15,7 +15,7 @@ require_once dirname(__DIR__) . '/lib/Csrf.php';
 
 class Plugin_Secureworx extends Plugin
 {
-    const VERSION = '0.1.3';
+    const VERSION = '0.1.4';
 
     protected function _init()
     {

@@ -56,7 +56,7 @@ EOF
     CACHE="$STATE/cache"
     mkdir -p "$CACHE"
     MOD_VER="${MODSEC_RELEASE:-0.5.4}"
-    F2B_VER="${F2B_RELEASE:-0.4.4}"
+    F2B_VER="${F2B_RELEASE:-0.4.5}"
     if [ -f "$STAGING/companion-versions.txt" ]; then
       # shellcheck disable=SC1090
       . "$STAGING/companion-versions.txt" || true
