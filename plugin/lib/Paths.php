@@ -15,6 +15,6 @@ class Plugin_Secureworx_Paths
     const F2B_WHITELIST = '/etc/fail2ban/jail.d/99-iworx-whitelist.local';
 
     /** Bundled/fetched companion package versions (GitHub Releases by Ar4bnet-MK). */
-    const MODSEC_RELEASE = '0.5.3';
-    const F2B_RELEASE = '0.4.3';
+    const MODSEC_RELEASE = '0.5.4';
+    const F2B_RELEASE = '0.4.4';
 }

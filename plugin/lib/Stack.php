@@ -91,7 +91,7 @@ class Plugin_Secureworx_Stack
             Plugin_Secureworx_Paths::CACHE_DIR . '/interworx-modsecurity-' . $ver,
             '/root/interworx-modsecurity',
             '/root/iworx-modsecurity-release/interworx-modsecurity-' . $ver,
-            '/root/iworx-modsecurity-release/interworx-modsecurity-0.5.3',
+            '/root/iworx-modsecurity-release/interworx-modsecurity-0.5.4',
         ), '/root/iworx-modsecurity-release/interworx-modsecurity-*');
     }
 
@@ -102,7 +102,7 @@ class Plugin_Secureworx_Stack
             Plugin_Secureworx_Paths::CACHE_DIR . '/interworx-fail2ban-' . $ver,
             '/root/interworx-fail2ban',
             '/root/iworx-fail2ban-release/interworx-fail2ban-' . $ver,
-            '/root/iworx-fail2ban-release/interworx-fail2ban-0.4.3',
+            '/root/iworx-fail2ban-release/interworx-fail2ban-0.4.4',
         ), '/root/iworx-fail2ban-release/interworx-fail2ban-*');
     }
 
