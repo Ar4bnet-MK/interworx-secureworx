@@ -1,0 +1,28 @@
+#!/usr/bin/env php
+<?php
+$root = dirname(__DIR__);
+require_once $root . '/lib/Paths.php';
+require_once $root . '/lib/State.php';
+require_once $root . '/lib/RootExec.php';
+require_once $root . '/lib/Status.php';
+require_once $root . '/lib/Stack.php';
+
+$cmd = isset($argv[1]) ? $argv[1] : 'help';
+
+switch ($cmd) {
+    case 'status':
+        echo json_encode(Plugin_Secureworx_Status::collect(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+        break;
+    case 'packages':
+        echo json_encode(Plugin_Secureworx_Stack::packageAvailability(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+        break;
+    case 'stack':
+        $mode = isset($argv[2]) ? $argv[2] : 'fresh';
+        $r = Plugin_Secureworx_Stack::installBoth($mode);
+        echo json_encode($r, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+        exit(!empty($r['ok']) ? 0 : 1);
+    case 'help':
+    default:
+        echo "Usage: swx-ctl <status|packages|stack [fresh|adopt]>\n";
+        exit($cmd === 'help' ? 0 : 2);
+}

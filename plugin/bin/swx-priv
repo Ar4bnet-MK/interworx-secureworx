@@ -1,0 +1,144 @@
+#!/bin/bash
+# Privileged helper for InterWorx SecureWorx hub.
+set -euo pipefail
+umask 022
+
+STAGING="/var/lib/iworx-secureworx/staging"
+STATE="/var/lib/iworx-secureworx"
+SUDOERS_DST="/etc/sudoers.d/iworx-secureworx"
+PRIV_BIN="/usr/local/interworx/plugins/secureworx/bin/swx-priv"
+
+cmd="${1:-}"
+
+copy_plugin() {
+  local src="$1"
+  local dst="$2"
+  local privname="$3"
+  if [ ! -d "$src/plugin" ] || [ ! -f "$src/plugin/plugin.ini" ]; then
+    echo "invalid package: $src" >&2
+    return 1
+  fi
+  mkdir -p "$dst"
+  if command -v rsync >/dev/null 2>&1; then
+    rsync -a --delete --exclude 'var/*' --exclude '.git' "$src/plugin/" "$dst/"
+  else
+    cp -a "$src/plugin/." "$dst/"
+  fi
+  mkdir -p "$dst/var"
+  touch "$dst/var/.gitkeep"
+  chown -R iworx:iworx "$dst"
+  if [ -n "$privname" ] && [ -f "$dst/bin/$privname" ]; then
+    chown root:root "$dst/bin/$privname"
+    chmod 755 "$dst/bin/$privname"
+  fi
+  echo "copied $src -> $dst"
+}
+
+case "$cmd" in
+  ping)
+    echo "pong"
+    ;;
+  apply-setup)
+    mkdir -p "$STATE/state" "$STAGING"
+    chown -R iworx:iworx "$STATE"
+    chmod 755 "$STATE" "$STATE/state" "$STAGING"
+    cat > "$SUDOERS_DST" <<EOF
+# InterWorx SecureWorx plugin
+Defaults:iworx !requiretty
+iworx ALL=(root) NOPASSWD: $PRIV_BIN
+EOF
+    chmod 440 "$SUDOERS_DST"
+    visudo -cf "$SUDOERS_DST"
+    echo "apply-setup ok"
+    ;;
+  fetch-companions)
+    # Download ModSecurity + Fail2Ban release tarballs from Ar4bnet-MK GitHub (SecureWorx-only install).
+    CACHE="$STATE/cache"
+    mkdir -p "$CACHE"
+    MOD_VER="${MODSEC_RELEASE:-0.5.2}"
+    F2B_VER="${F2B_RELEASE:-0.4.2}"
+    if [ -f "$STAGING/companion-versions.txt" ]; then
+      # shellcheck disable=SC1090
+      . "$STAGING/companion-versions.txt" || true
+      MOD_VER="${MODSEC_RELEASE:-$MOD_VER}"
+      F2B_VER="${F2B_RELEASE:-$F2B_VER}"
+    fi
+    fetch_one() {
+      local name="$1" ver="$2"
+      local url="https://github.com/Ar4bnet-MK/${name}/releases/download/v${ver}/${name}-${ver}.tar.gz"
+      local tar="$CACHE/${name}-${ver}.tar.gz"
+      local dest="$CACHE/${name}-${ver}"
+      if [ -d "$dest/plugin" ] && [ -f "$dest/plugin/plugin.ini" ]; then
+        echo "cached $dest"
+        return 0
+      fi
+      echo "downloading $url"
+      if command -v curl >/dev/null 2>&1; then
+        curl -fsSL -o "$tar" "$url"
+      else
+        wget -q -O "$tar" "$url"
+      fi
+      rm -rf "$dest"
+      mkdir -p "$CACHE"
+      tar -xzf "$tar" -C "$CACHE"
+      # tarball root is name-ver/
+      if [ ! -d "$dest/plugin" ]; then
+        echo "extract failed for $name" >&2
+        exit 1
+      fi
+      echo "fetched $dest"
+    }
+    fetch_one interworx-modsecurity "$MOD_VER"
+    fetch_one interworx-fail2ban "$F2B_VER"
+    chown -R iworx:iworx "$CACHE"
+    echo "fetch-companions ok"
+    ;;
+  install-stack-plugins)
+    LIST="$STAGING/stack-packages.txt"
+    if [ ! -f "$LIST" ]; then
+      echo "missing stack-packages.txt" >&2
+      exit 1
+    fi
+    while IFS= read -r line || [ -n "$line" ]; do
+      line="$(echo "$line" | tr -d '\r' | sed 's/#.*//;s/^[[:space:]]*//;s/[[:space:]]*$//')"
+      [ -z "$line" ] && continue
+      key="${line%%=*}"
+      src="${line#*=}"
+      case "$key" in
+        modsec)
+          case "$src" in
+            /root/iworx-modsecurity-release/interworx-modsecurity-*|\
+            /usr/local/src/interworx-modsecurity-*|\
+            /opt/iworx/interworx-modsecurity-*|\
+            /var/lib/iworx-secureworx/cache/interworx-modsecurity-*|\
+            /root/interworx-modsecurity|\
+            /root/interworx-modsecurity-*) ;;
+            *) echo "refuse modsec src: $src" >&2; exit 1 ;;
+          esac
+          copy_plugin "$src" "/usr/local/interworx/plugins/modsecurity" "modsec-priv"
+          ;;
+        fail2ban)
+          case "$src" in
+            /root/iworx-fail2ban-release/interworx-fail2ban-*|\
+            /usr/local/src/interworx-fail2ban-*|\
+            /opt/iworx/interworx-fail2ban-*|\
+            /var/lib/iworx-secureworx/cache/interworx-fail2ban-*|\
+            /root/interworx-fail2ban|\
+            /root/interworx-fail2ban-*) ;;
+            *) echo "refuse fail2ban src: $src" >&2; exit 1 ;;
+          esac
+          copy_plugin "$src" "/usr/local/interworx/plugins/fail2ban" "f2b-priv"
+          ;;
+        *)
+          echo "unknown key: $key" >&2
+          exit 1
+          ;;
+      esac
+    done < "$LIST"
+    echo "install-stack-plugins ok"
+    ;;
+  *)
+    echo "Usage: swx-priv <ping|apply-setup|fetch-companions|install-stack-plugins>" >&2
+    exit 2
+    ;;
+esac
