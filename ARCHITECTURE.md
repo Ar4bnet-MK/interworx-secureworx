@@ -1,4 +1,4 @@
-# SecureWorx by MK — Brain plan
+# SecureWorx by MK — Architecture
 
 **Sole owner / only contributor:** [Ar4bnet-MK](https://github.com/Ar4bnet-MK) (brand **MK**)  
 **Latest:** v0.1.4 · Homepage: https://addons.ar4bnet.com/product/secureworx  
