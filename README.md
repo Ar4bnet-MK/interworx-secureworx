@@ -1,7 +1,7 @@
 # SecureWorx by MK (InterWorx)
 
 **Author / Owner:** [Ar4bnet-MK](https://github.com/Ar4bnet-MK) (MK)  
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Platform:** InterWorx 8 (NodeWorx)
 
 [![Release](https://img.shields.io/github/v/release/Ar4bnet-MK/interworx-secureworx?style=flat-square)](https://github.com/Ar4bnet-MK/interworx-secureworx/releases)
@@ -18,14 +18,14 @@ Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban
 
 ## System map
 
-SecureWorx alone fetches ModSec **0.5.5** + Fail2Ban **0.4.5**. Both companions deploy the English MK blocked page. Whitelist is global `[DEFAULT] ignoreip`; staging is writable by `iworx` (Fail2Ban **0.4.5+**).
+SecureWorx alone fetches ModSec **0.5.6** + Fail2Ban **0.4.5**. Both companions deploy the English MK blocked page. Whitelist is global `[DEFAULT] ignoreip`; staging is writable by `iworx` (Fail2Ban **0.4.5+**).
 
 
 ```mermaid
 flowchart TB
   OP["Operator<br/><small>NodeWorx / root</small>"]
-  SW["SecureWorx by MK<br/><small>hub · v0.2.1</small>"]
-  MS["ModSecurity by MK<br/><small>WAF · v0.5.5</small>"]
+  SW["SecureWorx by MK<br/><small>hub · v0.2.2</small>"]
+  MS["ModSecurity by MK<br/><small>WAF · v0.5.6</small>"]
   F2B["Fail2Ban by MK<br/><small>bans · v0.4.5</small>"]
   AP["Apache + ModSec"]
   CRS["OWASP CRS"]
@@ -94,9 +94,9 @@ cd interworx-secureworx
 Or from the release tarball:
 
 ```bash
-curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.2.1.tar.gz
-tar -xzf interworx-secureworx-0.2.1.tar.gz
-cd interworx-secureworx-0.2.1
+curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.2.2.tar.gz
+tar -xzf interworx-secureworx-0.2.2.tar.gz
+cd interworx-secureworx-0.2.2
 ./install.sh stack
 ```
 
@@ -114,9 +114,9 @@ cd interworx-secureworx-0.2.1
 
 ```bash
 curl -L -o interworx-secureworx.tar.gz \
-  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.2.1.tar.gz
+  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.2.2.tar.gz
 tar -xzf interworx-secureworx.tar.gz
-cd interworx-secureworx-0.2.1
+cd interworx-secureworx-0.2.2
 ./install.sh stack
 ```
 

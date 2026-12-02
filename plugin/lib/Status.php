@@ -156,7 +156,7 @@ class Plugin_Secureworx_Status
             ),
             'state' => Plugin_Secureworx_State::load(),
             'cve' => $cve,
-            'plugin_version' => '0.2.1',
+            'plugin_version' => '0.2.2',
         );
     }
 
