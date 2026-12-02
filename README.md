@@ -4,6 +4,12 @@
 **Version:** 0.2.0  
 **Platform:** InterWorx 8 (NodeWorx)
 
+[![Release](https://img.shields.io/github/v/release/Ar4bnet-MK/interworx-secureworx?style=flat-square)](https://github.com/Ar4bnet-MK/interworx-secureworx/releases)
+[![License](https://img.shields.io/badge/license-Proprietary-blue?style=flat-square)](LICENSE)
+[![Owner](https://img.shields.io/badge/owner-Ar4bnet--MK_only-0f766e?style=flat-square)](https://github.com/Ar4bnet-MK)
+[![Website](https://img.shields.io/badge/addons-ar4bnet.com-111827?style=flat-square)](https://addons.ar4bnet.com)
+[![CVE Watch](https://img.shields.io/badge/CVE_Watch-live--from--source-0f766e?style=flat-square)](https://github.com/Ar4bnet-MK/interworx-secureworx#screenshots)
+
 Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban**, see security features **On / Off**, and run **CVE Watch** (live-from-source — OSV / wordpress.org / dnf updateinfo; no CVE DB mirrored on the server).
 
 > Maintained **only** by **Ar4bnet-MK**. This project does **not** accept outside contributors or pull requests.
