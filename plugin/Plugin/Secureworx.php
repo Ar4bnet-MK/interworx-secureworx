@@ -12,10 +12,11 @@ require_once dirname(__DIR__) . '/lib/RootExec.php';
 require_once dirname(__DIR__) . '/lib/Status.php';
 require_once dirname(__DIR__) . '/lib/Stack.php';
 require_once dirname(__DIR__) . '/lib/Csrf.php';
+require_once dirname(__DIR__) . '/lib/CveWatch.php';
 
 class Plugin_Secureworx extends Plugin
 {
-    const VERSION = '0.1.4';
+    const VERSION = '0.2.0';
 
     protected function _init()
     {
@@ -57,5 +58,20 @@ class Plugin_Secureworx extends Plugin
     public function csrfToken()
     {
         return Plugin_Secureworx_Csrf::token();
+    }
+
+    public function getCveWatch()
+    {
+        return Plugin_Secureworx_CveWatch::loadLast();
+    }
+
+    public function refreshCveWatch($force = false)
+    {
+        return Plugin_Secureworx_CveWatch::refresh($force);
+    }
+
+    public function scanCveWatch()
+    {
+        return Plugin_Secureworx_CveWatch::scanNow();
     }
 }

@@ -22,6 +22,7 @@ button{padding:8px 12px;cursor:pointer;margin-right:8px;margin-top:8px}
 {/literal}
 <div class="ms-nav">
   <a href="/nodeworx/secureworx">Dashboard</a>
+  <a href="/nodeworx/secureworx/cve">CVE Watch</a>
   <a href="/nodeworx/secureworx/install" class="ms-active">Install Stack</a>
 </div>
 

@@ -42,6 +42,8 @@ Modes:
 **NodeWorx → Server → SecureWorx by MK**
 
 - **Dashboard** — score and On/Off list  
+- **CVE Watch** — live OSV / wordpress.org / dnf updateinfo (no CVE DB on disk); cron every 4h  
+
 - **Install Stack** — Fresh / Adopt both plugins  
 
 Unpack companions first if the Install Stack checkbox/detail says package missing.

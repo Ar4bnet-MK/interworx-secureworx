@@ -12,5 +12,6 @@ class Ctrl_Nodeworx_Secureworx extends Ctrl_Nodeworx_Plugin
         $this->getView()->assign('plugin_version', $Plugin->getVersion());
         $this->getView()->assign('brand_author', 'MK');
         $this->getView()->assign('active_nav', 'dashboard');
+        $this->getView()->assign('csrf', $Plugin->csrfToken());
     }
 }

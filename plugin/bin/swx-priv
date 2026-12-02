@@ -7,6 +7,8 @@ STAGING="/var/lib/iworx-secureworx/staging"
 STATE="/var/lib/iworx-secureworx"
 SUDOERS_DST="/etc/sudoers.d/iworx-secureworx"
 PRIV_BIN="/usr/local/interworx/plugins/secureworx/bin/swx-priv"
+CVE_PY="/usr/local/interworx/plugins/secureworx/bin/swx-cve.py"
+CRON_DST="/etc/cron.d/iworx-secureworx-cve"
 
 cmd="${1:-}"
 
@@ -39,9 +41,13 @@ case "$cmd" in
     echo "pong"
     ;;
   apply-setup)
-    mkdir -p "$STATE/state" "$STAGING"
+    mkdir -p "$STATE/state" "$STAGING" "$STATE/cache" "$STATE/cve"
     chown -R iworx:iworx "$STATE"
-    chmod 755 "$STATE" "$STATE/state" "$STAGING"
+    chmod 755 "$STATE" "$STATE/state" "$STAGING" "$STATE/cache" "$STATE/cve"
+    if [ -f "$CVE_PY" ]; then
+      chown root:root "$CVE_PY"
+      chmod 755 "$CVE_PY"
+    fi
     cat > "$SUDOERS_DST" <<EOF
 # InterWorx SecureWorx plugin
 Defaults:iworx !requiretty
@@ -49,7 +55,38 @@ iworx ALL=(root) NOPASSWD: $PRIV_BIN
 EOF
     chmod 440 "$SUDOERS_DST"
     visudo -cf "$SUDOERS_DST"
+    # Live-from-source CVE rescan every 4 hours (OSV/WP/dnf — no CVE DB mirror)
+    cat > "$CRON_DST" <<EOF
+# SecureWorx by MK — CVE Watch refresh (live queries + answer cache only)
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+0 */4 * * * root $PRIV_BIN cve-refresh >/var/log/iworx-secureworx-cve.log 2>&1
+EOF
+    chmod 644 "$CRON_DST"
     echo "apply-setup ok"
+    ;;
+  cve-scan)
+    mkdir -p "$STATE/cve"
+    chown iworx:iworx "$STATE/cve" || true
+    if [ ! -x "$CVE_PY" ]; then
+      echo '{"ok":false,"error":"swx-cve.py missing"}' >&2
+      exit 1
+    fi
+    /usr/bin/python3 "$CVE_PY" scan
+    ;;
+  cve-refresh)
+    mkdir -p "$STATE/cve"
+    chown iworx:iworx "$STATE/cve" || true
+    if [ ! -x "$CVE_PY" ]; then
+      echo '{"ok":false,"error":"swx-cve.py missing"}' >&2
+      exit 1
+    fi
+    FORCE_FLAG=""
+    if [ "${2:-}" = "--force" ]; then
+      FORCE_FLAG="--force"
+    fi
+    # shellcheck disable=SC2086
+    /usr/bin/python3 "$CVE_PY" refresh $FORCE_FLAG
     ;;
   fetch-companions)
     # Download ModSecurity + Fail2Ban release tarballs from Ar4bnet-MK GitHub (SecureWorx-only install).
@@ -138,7 +175,7 @@ EOF
     echo "install-stack-plugins ok"
     ;;
   *)
-    echo "Usage: swx-priv <ping|apply-setup|fetch-companions|install-stack-plugins>" >&2
+    echo "Usage: swx-priv <ping|apply-setup|fetch-companions|install-stack-plugins|cve-scan|cve-refresh [--force]>" >&2
     exit 2
     ;;
 esac

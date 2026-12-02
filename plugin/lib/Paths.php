@@ -5,6 +5,8 @@ class Plugin_Secureworx_Paths
     const STATE_DIR = '/var/lib/iworx-secureworx/state';
     const STAGING_DIR = '/var/lib/iworx-secureworx/staging';
     const CACHE_DIR = '/var/lib/iworx-secureworx/cache';
+    const CVE_DIR = '/var/lib/iworx-secureworx/cve';
+    const CVE_LAST = '/var/lib/iworx-secureworx/cve/cve_last.json';
     const STATE_FILE = '/var/lib/iworx-secureworx/state/plugin.json';
     const PRIV = '/usr/local/interworx/plugins/secureworx/bin/swx-priv';
     const SUDOERS = '/etc/sudoers.d/iworx-secureworx';

@@ -24,6 +24,7 @@ a.ms-btn{display:inline-block;padding:8px 12px;margin:4px 8px 4px 0;border:1px s
 {/literal}
 <div class="ms-nav">
   <a href="/nodeworx/secureworx" class="ms-active">Dashboard</a>
+  <a href="/nodeworx/secureworx/cve">CVE Watch</a>
   <a href="/nodeworx/secureworx/install">Install Stack</a>
   {if $status.links.modsecurity}<a href="{$status.links.modsecurity}">ModSecurity</a>{/if}
   {if $status.links.fail2ban}<a href="{$status.links.fail2ban}">Fail2Ban</a>{/if}
@@ -32,13 +33,14 @@ a.ms-btn{display:inline-block;padding:8px 12px;margin:4px 8px 4px 0;border:1px s
 <div class="ms-brandbar"><strong>SecureWorx</strong> <span class="ms-brand">by MK</span></div>
 <div class="ms-card">
   <div class="ms-hero">SecureWorx <span class="ms-brand">by MK</span></div>
-  <p class="ms-muted">Global security hub by MK — ModSecurity (WAF) + Fail2Ban (bans) + firewall visibility.</p>
+  <p class="ms-muted">Global security hub by MK — ModSecurity (WAF) + Fail2Ban (bans) + firewall visibility + live CVE Watch.</p>
 </div>
 
 <div class="ms-grid">
   <div class="ms-kpi"><div class="ms-muted">Security score</div><div class="v">{$status.score.percent}%</div><div class="ms-muted">{$status.score.grade}</div></div>
   <div class="ms-kpi"><div class="ms-muted">Required checks</div><div class="v">{$status.score.required_ok}/{$status.score.required_total}</div></div>
   <div class="ms-kpi"><div class="ms-muted">Stack</div><div class="v">{if $status.state.stack_installed_at}<span class="ms-badge ms-on">Installed</span>{else}<span class="ms-badge ms-warn">Pending</span>{/if}</div></div>
+  <div class="ms-kpi"><div class="ms-muted">CVE urgent</div><div class="v">{if $status.cve.summary}{$status.cve.summary.urgent}{else}—{/if}</div><div class="ms-muted">live-from-source</div></div>
 </div>
 
 {if $status.warnings}
@@ -47,9 +49,31 @@ a.ms-btn{display:inline-block;padding:8px 12px;margin:4px 8px 4px 0;border:1px s
   {foreach from=$status.warnings item=w}
   <p class="ms-muted">• {$w|escape}</p>
   {/foreach}
-  <p><a class="ms-btn" href="/nodeworx/secureworx/install">Install / repair stack</a></p>
+  <p>
+    <a class="ms-btn" href="/nodeworx/secureworx/install">Install / repair stack</a>
+    <a class="ms-btn" href="/nodeworx/secureworx/cve">Open CVE Watch</a>
+  </p>
 </div>
 {/if}
+
+<div class="ms-card">
+  <strong>CVE Watch snapshot</strong>
+  <p class="ms-muted">Host errata via dnf/yum updateinfo · Sites via OSV + wordpress.org. No CVE DB mirrored locally.</p>
+  {if $status.cve.available}
+  <p class="ms-muted">Host CVEs: {$status.cve.summary.host_cves} (high/crit {$status.cve.summary.host_high}) · Site findings: {$status.cve.summary.site_findings} (high/crit {$status.cve.summary.site_high}) · Age: {if $status.cve.age_hours !== null}{$status.cve.age_hours}h{else}?{/if}</p>
+  {if $status.cve.top_fixes}
+  <p class="ms-muted"><strong>Top host fixes:</strong></p>
+  <ul class="ms-muted">
+    {foreach from=$status.cve.top_fixes item=fx}
+    <li><code>{$fx.fix_cmd|escape}</code> — {$fx.cve_count|escape} CVE(s)</li>
+    {/foreach}
+  </ul>
+  {/if}
+  {else}
+  <p class="ms-muted">Not scanned yet — open CVE Watch and click Refresh (cron runs every 4 hours after install).</p>
+  {/if}
+  <p><a class="ms-btn" href="/nodeworx/secureworx/cve">CVE Watch</a></p>
+</div>
 
 <div class="ms-card">
   <strong>Security features — On / Off</strong>
@@ -63,7 +87,7 @@ a.ms-btn{display:inline-block;padding:8px 12px;margin:4px 8px 4px 0;border:1px s
     </tr>
     {/foreach}
   </table>
-  <p class="ms-muted">* Required for a strong SecureWorx score.</p>
+  <p class="ms-muted">* Required for a strong SecureWorx score. CVE Watch is advisory (soft score impact).</p>
 </div>
 
 <div class="ms-card">
@@ -71,6 +95,7 @@ a.ms-btn{display:inline-block;padding:8px 12px;margin:4px 8px 4px 0;border:1px s
   <p>
     {if $status.links.modsecurity}<a class="ms-btn" href="{$status.links.modsecurity}">Open ModSecurity</a>{/if}
     {if $status.links.fail2ban}<a class="ms-btn" href="{$status.links.fail2ban}">Open Fail2Ban</a>{/if}
+    <a class="ms-btn" href="/nodeworx/secureworx/cve">CVE Watch</a>
     <a class="ms-btn" href="/nodeworx/secureworx/install">Install Stack</a>
   </p>
 </div>

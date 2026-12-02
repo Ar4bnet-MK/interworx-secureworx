@@ -4,15 +4,17 @@
  */
 require_once __DIR__ . '/Paths.php';
 require_once __DIR__ . '/State.php';
+require_once __DIR__ . '/CveWatch.php';
 
 class Plugin_Secureworx_Status
 {
     /**
-     * @return array{features:array,score:array,warnings:string[],links:array,state:array}
+     * @return array{features:array,score:array,warnings:string[],links:array,state:array,cve:array}
      */
     public static function collect()
     {
         $features = array();
+        $cve = Plugin_Secureworx_CveWatch::dashboardSlice();
 
         $modsecPresent = is_file(Plugin_Secureworx_Paths::MODSEC_PLUGIN . '/plugin.ini');
         $f2bPresent = is_file(Plugin_Secureworx_Paths::F2B_PLUGIN . '/plugin.ini');
@@ -68,6 +70,21 @@ class Plugin_Secureworx_Status
         $features[] = self::feat('httpd_syntax', 'Apache configtest', $httpdOk,
             $httpdOk ? 'OK' : 'FAIL / unknown', true);
 
+        $cveUrgent = (int)$cve['summary']['urgent'];
+        $cveFresh = !empty($cve['available']) && ($cve['age_hours'] === null || $cve['age_hours'] <= 12);
+        $features[] = self::feat(
+            'cve_watch',
+            'CVE Watch (live intel)',
+            $cveFresh && $cveUrgent === 0,
+            !$cve['available']
+                ? 'Not scanned yet'
+                : ($cveUrgent > 0
+                    ? ($cveUrgent . ' urgent host/site finding(s)')
+                    : ('Clean · last scan '
+                        . ($cve['age_hours'] !== null ? $cve['age_hours'] . 'h ago' : 'ok'))),
+            false
+        );
+
         $required = 0;
         $requiredOk = 0;
         foreach ($features as $f) {
@@ -95,8 +112,23 @@ class Plugin_Secureworx_Status
         if ($modsecOn && $f2bOn && !$bridgeFile) {
             $warnings[] = 'Both plugins integrated but ModSec→Fail2Ban bridge jail file is missing.';
         }
+        $hostHi = (int)$cve['summary']['host_high'];
+        $siteHi = (int)$cve['summary']['site_high'];
+        if (!empty($cve['available']) && ($hostHi > 0 || $siteHi > 0)) {
+            $warnings[] = 'CVE Watch: '
+                . $siteHi . ' site critical/high · '
+                . $hostHi . ' host critical/important (vendor updateinfo). Open CVE Watch.';
+        }
+        if (!empty($cve['available']) && $cve['age_hours'] !== null && $cve['age_hours'] > 12) {
+            $warnings[] = 'CVE Watch data is older than 12h — cron refresh may be stalled.';
+        }
 
         $scorePct = $required > 0 ? (int)round(($requiredOk / $required) * 100) : 0;
+        // Soft penalty: site findings weigh more; host errata capped (large Alma kernels lists)
+        if (($hostHi > 0 || $siteHi > 0) && $scorePct > 40) {
+            $units = $siteHi + ($hostHi > 0 ? min(5, 1 + (int)floor($hostHi / 100)) : 0);
+            $scorePct = max(40, $scorePct - min(25, 5 * $units));
+        }
         $grade = 'Critical';
         if ($scorePct >= 90) {
             $grade = 'Strong';
@@ -120,9 +152,11 @@ class Plugin_Secureworx_Status
                 'modsecurity_setup' => $modsecPresent ? '/nodeworx/modsecurity/setup' : null,
                 'fail2ban' => $f2bPresent ? '/nodeworx/fail2ban' : null,
                 'fail2ban_setup' => $f2bPresent ? '/nodeworx/fail2ban/setup' : null,
+                'cve' => '/nodeworx/secureworx/cve',
             ),
             'state' => Plugin_Secureworx_State::load(),
-            'plugin_version' => '0.1.4',
+            'cve' => $cve,
+            'plugin_version' => '0.2.0',
         );
     }
 

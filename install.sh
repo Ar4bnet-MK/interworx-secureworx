@@ -25,11 +25,11 @@ fi
 echo "==> Installing SecureWorx by MK to $PLUGIN_DST"
 mkdir -p "$PLUGIN_DST"
 rsync -a --delete --exclude '.git' --exclude 'var/*' "$PLUGIN_SRC/" "$PLUGIN_DST/"
-mkdir -p "$PLUGIN_DST/var" /var/lib/iworx-secureworx/{state,staging,cache}
+mkdir -p "$PLUGIN_DST/var" /var/lib/iworx-secureworx/{state,staging,cache,cve}
 touch "$PLUGIN_DST/var/.gitkeep"
 chown -R iworx:iworx "$PLUGIN_DST" /var/lib/iworx-secureworx
-chown root:root "$PLUGIN_DST/bin/swx-priv"
-chmod 755 "$PLUGIN_DST/bin/swx-priv" "$PLUGIN_DST/bin/swx-ctl"
+chown root:root "$PLUGIN_DST/bin/swx-priv" "$PLUGIN_DST/bin/swx-cve.py"
+chmod 755 "$PLUGIN_DST/bin/swx-priv" "$PLUGIN_DST/bin/swx-ctl" "$PLUGIN_DST/bin/swx-cve.py"
 "$PLUGIN_DST/bin/swx-priv" apply-setup || true
 
 echo "==> Installing MK branded security blocked page (403/406/429/503)"

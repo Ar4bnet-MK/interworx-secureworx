@@ -1,12 +1,28 @@
 # SecureWorx by MK (InterWorx)
 
 **Author / Owner:** [Ar4bnet-MK](https://github.com/Ar4bnet-MK) (MK)  
-**Version:** 0.1.4  
+**Version:** 0.2.0  
 **Platform:** InterWorx 8 (NodeWorx)
 
-Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban**, and see security features **On / Off** (WAF, bans, firewall, bridge, SSH jail, and more).
+Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban**, see security features **On / Off**, and run **CVE Watch** (live-from-source — OSV / wordpress.org / dnf updateinfo; no CVE DB mirrored on the server).
 
 > Maintained **only** by **Ar4bnet-MK**. This project does **not** accept outside contributors or pull requests.
+
+---
+
+## Screenshots
+
+### SecureWorx dashboard — score + CVE Watch snapshot
+![SecureWorx dashboard](docs/assets/dashboard.png)
+
+### CVE Watch — live-from-source + recommended host fixes
+![CVE Watch](docs/assets/cve-watch.png)
+
+### ModSecurity by MK (companion)
+![ModSecurity by MK](docs/assets/modsecurity.png)
+
+### Fail2Ban by MK (companion)
+![Fail2Ban by MK](docs/assets/fail2ban.png)
 
 ---
 
@@ -14,6 +30,8 @@ Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban
 
 - **Dashboard** — security score + feature On/Off checklist
 - **Install Stack** — Fresh or Adopt for **both** ModSecurity and Fail2Ban
+- **CVE Watch** — host package errata + SiteWorx app CVE match (Attack Inbox model; live OSV / wordpress.org / dnf updateinfo — **no CVE DB on disk**)
+- Recommended **fixes** for server owners (`dnf update …`), not CVE IDs alone
 - Detects APF, firewalld, ModSec integration, Fail2Ban service, bridge jail, SSH jail, whitelist
 - Branded **by MK** end-to-end
 
@@ -32,9 +50,9 @@ cd interworx-secureworx
 Or from the release tarball:
 
 ```bash
-curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.4.tar.gz
-tar -xzf interworx-secureworx-0.1.4.tar.gz
-cd interworx-secureworx-0.1.4
+curl -L -O https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.2.0.tar.gz
+tar -xzf interworx-secureworx-0.2.0.tar.gz
+cd interworx-secureworx-0.2.0
 ./install.sh stack
 ```
 
@@ -52,9 +70,9 @@ cd interworx-secureworx-0.1.4
 
 ```bash
 curl -L -o interworx-secureworx.tar.gz \
-  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.1.4.tar.gz
+  https://github.com/Ar4bnet-MK/interworx-secureworx/releases/latest/download/interworx-secureworx-0.2.0.tar.gz
 tar -xzf interworx-secureworx.tar.gz
-cd interworx-secureworx-0.1.4
+cd interworx-secureworx-0.2.0
 ./install.sh stack
 ```
 
@@ -71,7 +89,10 @@ Unpack ModSecurity and Fail2Ban packages under:
 
 1. Open **NodeWorx → Server → SecureWorx by MK**
 2. Confirm score / On-Off list (SSH jail, bridge, APF, etc.)
-3. Use links to ModSecurity by MK and Fail2Ban by MK
+3. Open **CVE Watch** and click Refresh (cron also runs every 4 hours)
+4. Use links to ModSecurity by MK and Fail2Ban by MK
+
+CLI: `swx-priv cve-refresh` or `php plugin/bin/swx-ctl cve`
 
 Full steps: see [INSTALL.md](INSTALL.md).
 

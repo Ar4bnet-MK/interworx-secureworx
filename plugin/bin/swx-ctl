@@ -6,6 +6,7 @@ require_once $root . '/lib/State.php';
 require_once $root . '/lib/RootExec.php';
 require_once $root . '/lib/Status.php';
 require_once $root . '/lib/Stack.php';
+require_once $root . '/lib/CveWatch.php';
 
 $cmd = isset($argv[1]) ? $argv[1] : 'help';
 
@@ -21,8 +22,16 @@ switch ($cmd) {
         $r = Plugin_Secureworx_Stack::installBoth($mode);
         echo json_encode($r, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
         exit(!empty($r['ok']) ? 0 : 1);
+    case 'cve':
+        echo json_encode(Plugin_Secureworx_CveWatch::loadLast(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+        break;
+    case 'cve-refresh':
+        $force = isset($argv[2]) && $argv[2] === '--force';
+        $r = Plugin_Secureworx_CveWatch::refresh($force);
+        echo json_encode($r, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+        exit(!empty($r['ok']) ? 0 : 1);
     case 'help':
     default:
-        echo "Usage: swx-ctl <status|packages|stack [fresh|adopt]>\n";
+        echo "Usage: swx-ctl <status|packages|stack [fresh|adopt]|cve|cve-refresh [--force]>\n";
         exit($cmd === 'help' ? 0 : 2);
 }
