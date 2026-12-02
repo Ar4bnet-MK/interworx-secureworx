@@ -20,7 +20,6 @@ Global security hub for InterWorx: one place to **install ModSecurity + Fail2Ban
 
 SecureWorx alone fetches ModSec **0.5.4** + Fail2Ban **0.4.5**. Both companions deploy the English MK blocked page. Whitelist is global `[DEFAULT] ignoreip`; staging is writable by `iworx` (Fail2Ban **0.4.5+**).
 
-![MK InterWorx system map](docs/assets/system-map.png)
 
 ```mermaid
 flowchart TB
