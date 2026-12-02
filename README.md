@@ -81,6 +81,25 @@ flowchart TB
 
 ---
 
+## Roadmap
+
+### Next: CrowdSec (in this panel)
+
+CrowdSec will be the **next SecureWorx feature**, managed from the same hub:
+
+**NodeWorx → Server → SecureWorx by MK**
+
+Planned scope:
+
+- Install / On-Off / status for CrowdSec agent + bouncer from the SecureWorx panel
+- Coexist with **Fail2Ban by MK** (not a replacement) — one ban path where they would overlap
+- Shared whitelist with existing SecureWorx / Fail2Ban ignoreip
+- Dashboard score / feature checklist entry for CrowdSec
+
+ModSecurity stays the WAF; Fail2Ban stays local log→ban; CrowdSec adds behavior + community signals under the same hub.
+
+---
+
 ## Recommended install (SecureWorx only — downloads both)
 
 You only need **this** repo. ModSecurity + Fail2Ban are **auto-downloaded** from GitHub Releases (Ar4bnet-MK).

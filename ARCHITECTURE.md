@@ -32,11 +32,28 @@ Operator → SecureWorx (hub) v0.2.2
 - Persist only: last scan JSON + OSV/WP **answer** caches under `/var/lib/iworx-secureworx/cve/`.
 - Soft impact on SecureWorx score when urgent host/site findings exist.
 
+## Roadmap (next)
+
+**CrowdSec integration inside SecureWorx** (NodeWorx → Server → SecureWorx by MK):
+
+```
+Operator → SecureWorx (hub)
+              ├─► ModSecurity by MK     (WAF — keep)
+              ├─► Fail2Ban by MK        (local bans — keep)
+              ├─► CrowdSec              (NEXT — agent/bouncer On/Off, coexist)
+              └─► CVE Watch             (live sources — shipped)
+```
+
+- UI lives in the **SecureWorx panel**, not a separate product page first.
+- Coexist with Fail2Ban (shared whitelist; avoid double-ban on the same jail).
+- Hub score/checklist gets a CrowdSec On/Off row.
+
 ## Comments
 
 - **Strength:** One download path; companions auto-fetch from GitHub Releases; English MK blocked page on install; CVE Watch aligned with Attack Inbox.
 - **Risk:** Companion pins must stay on `v0.5.6` / `v0.4.5`; catalog on addons.ar4bnet.com (.132) may lag release tags; CVE Watch needs outbound HTTPS to api.osv.dev / wordpress.org / repos.
 - **SEO:** Repo topics + homepage set (interworx, security, modsecurity, fail2ban, …).
+- **Next:** CrowdSec in SecureWorx panel.
 - **Do not:** Merge outside PRs or publish with `Co-authored-by`.
 
 ## Related
