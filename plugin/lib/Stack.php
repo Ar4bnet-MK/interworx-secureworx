@@ -91,7 +91,7 @@ class Plugin_Secureworx_Stack
             Plugin_Secureworx_Paths::CACHE_DIR . '/interworx-modsecurity-' . $ver,
             '/root/interworx-modsecurity',
             '/root/iworx-modsecurity-release/interworx-modsecurity-' . $ver,
-            '/root/iworx-modsecurity-release/interworx-modsecurity-0.5.6',
+            '/root/iworx-modsecurity-release/interworx-modsecurity-0.5.7',
         ), '/root/iworx-modsecurity-release/interworx-modsecurity-*');
     }
 

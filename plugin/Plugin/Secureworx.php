@@ -16,7 +16,7 @@ require_once dirname(__DIR__) . '/lib/CveWatch.php';
 
 class Plugin_Secureworx extends Plugin
 {
-    const VERSION = '0.2.2';
+    const VERSION = '0.2.3';
 
     protected function _init()
     {

@@ -838,7 +838,7 @@ def combined_scan(refresh_meta: bool = False) -> dict:
     out = {
         "ok": bool(host.get("ok")) and bool(site.get("ok")),
         "product": "SecureWorx by MK",
-        "version": "0.2.2",
+        "version": "0.2.3",
         "mode": "live-from-source",
         "note": "No full CVE DB on disk. Host uses vendor updateinfo; sites query OSV/wordpress.org.",
         "host": host,
